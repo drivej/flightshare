@@ -1,0 +1,46 @@
+{
+  "name": "flightshare",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently -n vite,server -c cyan,magenta \"vite\" \"tsx watch src/server.ts\"",
+    "Xdev:public": "concurrently \"npm run dev\" \"npm run tunnel\"",
+    "cleanup": "pkill -9 cloudflared || true",
+    "dev:public": "npm run cleanup && concurrently -k -s first \"npm run dev\" \"npm run tunnel\"",
+    "public": "npm run build && npm run tunnel",
+    "tunnel": "cloudflared tunnel run clutsy-tunnel",
+    "tunnel:cleanup": "cloudflared tunnel cleanup clutsy-tunnel",
+    "dev:client": "vite",
+    "dev:server": "tsx watch src/server.ts",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "start": "node dist/index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@sindresorhus/slugify": "^3.0.0",
+    "cheerio": "^1.2.0",
+    "express": "^5.2.1",
+    "react-dom": "^19.2.4",
+    "react-router": "^7.13.1",
+    "react-router-dom": "^7.13.1",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/sharp": "^0.32.0",
+    "@vitejs/plugin-react": "^5.1.4",
+    "concurrently": "^9.2.1",
+    "react": "^19.2.4",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vite-plugin-mkcert": "^1.17.10"
+  }
+}
